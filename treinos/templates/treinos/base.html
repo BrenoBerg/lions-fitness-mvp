@@ -1,0 +1,30 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MVP de gerenciamento de treinos da Lions Fitness">
+  <title>{% block title %}Lions Fitness{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'treinos/css/style.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="{% url 'treinos:menu_inicial' %}" aria-label="Lions Fitness — página inicial">
+      <span class="brand-mark" aria-hidden="true">LF</span>
+      <span><strong>Lions</strong> Fitness</span>
+    </a>
+    <span class="profile-badge" aria-label="Perfil atual: aluno">ALUNO</span>
+  </header>
+  <main id="conteudo" class="page-shell" tabindex="-1">
+    {% if messages %}
+      <div class="messages" aria-live="polite">
+        {% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">Lions Fitness · MVP acadêmico com dados fictícios</footer>
+</body>
+</html>
