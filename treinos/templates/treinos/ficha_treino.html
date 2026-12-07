@@ -1,0 +1,40 @@
+{% extends 'treinos/base.html' %}
+{% block title %}Ficha de treino · Lions Fitness{% endblock %}
+{% block content %}
+<nav class="breadcrumb" aria-label="Navegação estrutural">
+  <a href="{% url 'treinos:menu_inicial' %}">Menu</a><span aria-hidden="true">/</span><span aria-current="page">Minha ficha</span>
+</nav>
+<header class="page-heading">
+  <p class="eyebrow">MINHA FICHA</p>
+  <h1>{{ ficha.nome }}</h1>
+  <p>Aluno: {{ ficha.aluno.nome }}</p>
+</header>
+<article class="card exercise-card" aria-labelledby="exercicio-nome">
+  <div class="exercise-heading">
+    <span class="exercise-number" aria-hidden="true">01</span>
+    <div>
+      <p class="eyebrow">{{ item.exercicio.grupo_muscular }}</p>
+      <h2 id="exercicio-nome">{{ item.exercicio.nome }}</h2>
+    </div>
+  </div>
+  <dl class="exercise-stats">
+    <div><dt>Séries</dt><dd>{{ item.series }}</dd></div>
+    <div><dt>Repetições</dt><dd>{{ item.repeticoes }}</dd></div>
+    <div><dt>Carga recomendada</dt><dd>{{ item.carga_recomendada|floatformat:"-1" }} kg</dd></div>
+  </dl>
+  <p class="exercise-tip"><strong>Orientação:</strong> {{ item.exercicio.orientacao }}</p>
+  <form method="post" class="load-form" novalidate>
+    {% csrf_token %}
+    <div class="field-group">
+      <label for="{{ form.carga_utilizada.id_for_label }}">{{ form.carga_utilizada.label }} <span aria-hidden="true">*</span></label>
+      <div class="input-with-unit">{{ form.carga_utilizada }}<span aria-hidden="true">kg</span></div>
+      <p id="carga-ajuda" class="help-text">{{ form.carga_utilizada.help_text }}</p>
+      <div id="carga-erro" class="error-list" aria-live="assertive">
+        {% for error in form.carga_utilizada.errors %}<p><span aria-hidden="true">⚠</span> {{ error }}</p>{% endfor %}
+      </div>
+    </div>
+    <button class="button button-primary button-full" type="submit">Registrar carga</button>
+  </form>
+</article>
+<a class="button button-secondary button-full" href="{% url 'treinos:menu_inicial' %}">Voltar ao menu</a>
+{% endblock %}

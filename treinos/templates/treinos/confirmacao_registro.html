@@ -1,0 +1,22 @@
+{% extends 'treinos/base.html' %}
+{% block title %}Carga registrada · Lions Fitness{% endblock %}
+{% block content %}
+<section class="success-panel" aria-labelledby="titulo-sucesso" role="status">
+  <div class="success-icon" aria-hidden="true">✓</div>
+  <p class="eyebrow">REGISTRO CONCLUÍDO</p>
+  <h1 id="titulo-sucesso">Carga registrada com sucesso!</h1>
+  <p>Confira os dados antes de continuar.</p>
+</section>
+<section class="card receipt" aria-label="Detalhes do registro">
+  <dl>
+    <div><dt>Exercício</dt><dd>{{ registro.item_treino.exercicio.nome }}</dd></div>
+    <div><dt>Carga registrada</dt><dd><strong>{{ registro.carga_utilizada|floatformat:"-1" }} kg</strong></dd></div>
+    <div><dt>Data do registro</dt><dd>{{ registro.registrado_em|date:"d/m/Y \à\s H:i" }}</dd></div>
+    <div><dt>Aluno</dt><dd>{{ registro.item_treino.ficha.aluno.nome }}</dd></div>
+  </dl>
+</section>
+<div class="actions">
+  <a class="button button-primary button-full" href="{% url 'treinos:ficha_treino' %}">Voltar ao treino</a>
+  <a class="button button-secondary button-full" href="{% url 'treinos:menu_inicial' %}">Retornar ao menu</a>
+</div>
+{% endblock %}

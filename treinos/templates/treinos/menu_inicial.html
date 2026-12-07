@@ -1,0 +1,25 @@
+{% extends 'treinos/base.html' %}
+{% block title %}Menu inicial · Lions Fitness{% endblock %}
+{% block content %}
+<section class="hero" aria-labelledby="boas-vindas">
+  <p class="eyebrow">MENU INICIAL</p>
+  <h1 id="boas-vindas">Olá, {{ ficha.aluno.nome }}!</h1>
+  <p class="lead">Seu treino de hoje está pronto. Consulte os exercícios e registre as cargas utilizadas.</p>
+</section>
+<section class="card workout-summary" aria-labelledby="ficha-disponivel">
+  <div>
+    <p class="eyebrow">FICHA DISPONÍVEL</p>
+    <h2 id="ficha-disponivel">{{ ficha.nome }}</h2>
+    <p>{{ ficha.objetivo }}</p>
+  </div>
+  <dl class="summary-grid">
+    <div><dt>Exercícios</dt><dd>{{ ficha.itens.count }}</dd></div>
+    <div><dt>Status</dt><dd><span class="status-dot" aria-hidden="true"></span> Ativa</dd></div>
+  </dl>
+  <a class="button button-primary button-full" href="{% url 'treinos:ficha_treino' %}">Acessar minha ficha</a>
+</section>
+<section class="info-panel" aria-label="Informação de privacidade">
+  <span aria-hidden="true">🔒</span>
+  <p>Este protótipo utiliza apenas dados fictícios para demonstrar o fluxo do sistema.</p>
+</section>
+{% endblock %}
